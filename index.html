@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universitas Pamulang | Sosialisasi Kampus</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+      scroll-behavior:smooth
+    }
+
+    /* PRELOADER */
+    #preloader{
+      position:fixed;
+      inset:0;
+      background:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999
+    }
+    .loader-text{
+      font-size:2rem;
+      letter-spacing:4px;
+      color:#38bdf8;
+      animation:pulse 1.5s infinite
+    }
+    @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+    /* HEADER */
+    header{
+      position:fixed;
+      top:0;left:0;width:100%;
+      backdrop-filter:blur(14px);
+      background:rgba(15,23,42,.75);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      z-index:2000
+    }
+    nav{
+      max-width:1200px;
+      margin:auto;
+      padding:16px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:42px}
+    nav h1{font-size:20px;color:#38bdf8}
+    nav ul{list-style:none;display:flex;gap:28px}
+    nav a{color:#e5e7eb;text-decoration:none;font-weight:500;cursor:pointer}
+
+    section{display:none}
+    section.active{display:block}
+
+    /* HERO */
+    .hero{
+  min-height:100vh;
+  padding-top:120px;
+  display:flex;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  overflow:visible;   /* ⬅️ INI PENTING */
+}
+
+    .hero-title{
+  font-size:clamp(42px,6vw,72px);
+  letter-spacing:3px;
+  line-height:1.3;
+  padding-bottom:0.35em;
+  display:inline-block;
+}
+
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at center,rgba(56,189,248,.18),transparent 60%)
+    }
+    .hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  margin:0 auto;          /* KUNCI TENGAH */
+  text-align:center;      /* PAKSA SEMUA TEKS TENGAH */
+}
+
+    .hero h2{font-size:clamp(42px,6vw,72px);letter-spacing:3px}
+    .hero-sub{margin-top:14px;font-size:18px;color:#cbd5f5}
+
+    .hero-btns{margin-top:30px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+    .hero-btns button{
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+      color:#020617;
+      border:none;
+      padding:14px 28px;
+      border-radius:999px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s
+    }
+    .hero-btns button.outline{
+      background:transparent;
+      color:#38bdf8;
+      border:1px solid #38bdf8
+    }
+    .hero-btns button:hover{
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 10px 30px rgba(56,189,248,.35)
+    }
+
+    .stats{margin-top:40px;display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+    .stats div{text-align:center}
+    .stats strong{font-size:26px;color:#38bdf8;display:block}
+    .stats span{font-size:14px;color:#cbd5f5}
+
+    .clock{margin-top:30px;display:inline-block;padding:10px 22px;border-radius:999px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);font-size:14px}
+
+    main{max-width:1200px;margin:0 auto;padding:120px 24px 80px}
+    main h3{text-align:center;font-size:34px;margin-bottom:60px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+    .card{background:#020617;border-radius:26px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.55);transition:.4s}
+    .card:hover{transform:translateY(-10px)}
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card div{padding:26px}
+    .card h4{color:#38bdf8;margin-bottom:10px}
+    .card p{color:#cbd5f5;font-size:15px}
+
+    .logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:30px}
+    .logo-box{background:#020617;border-radius:20px;padding:24px;display:flex;align-items:center;justify-content:center}
+    .logo-box img{max-height:80px}
+
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:40px 20px;text-align:center;background:#020617}
+
+@media(max-width:768px){
+  nav ul{
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+  }
+}
+
+    @media(max-width:600px){
+
+  .hero h2{
+    font-size:34px;
+    line-height:1.2;
+  }
+
+  .hero-sub{
+    font-size:15px;
+    padding:0 10px;
+  }
+
+  .hero-btns{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .hero-btns button{
+    width:100%;
+    max-width:260px;
+  }
+
+  .stats{
+    gap:20px;
+  }
+
+  .stats strong{
+    font-size:20px;
+  }
+
+  main{
+    padding:90px 16px 60px;
+  }
+
+  main h3{
+    font-size:26px;
+    margin-bottom:40px;
+  }
+
+  .card img{
+    height:180px;
+  }
+
+}
+
+  </style>
+</head>
+<body>
+
+<div id="preloader"><div class="loader-text">UNIVERSITAS PAMULANG</div></div>
+
+<header>
+  <nav>
+    <div class="brand">
+      <img src="Logo Universitas Pamulang (Unpam).png">
+      <h1>Universitas Pamulang</h1>
+    </div>
+    <ul>
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">Tentang</a></li>
+      <li><a onclick="showPage('jurusan')">Jurusan</a></li>
+      <li><a onclick="showPage('life')">Kehidupan</a></li>
+      <li><a onclick="showPage('contact')">Kontak</a></li>
+      <li><a onclick="showPage('gallery')">Gallery</a></li>
+      <li><a onclick="showPage('fakultas')">Fakultas</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="hero active">
+  <div class="hero-inner">
+    <h2 class="hero-title">UNIVERSITAS PAMULANG</h2>
+    <p class="hero-sub">Kampus swasta terjangkau, realistis, dan penuh peluang masa depan.</p>
+    <div class="hero-btns">
+      <button onclick="showPage('about')">Kenalan UNPAM</button>
+      <button class="outline" onclick="showPage('jurusan')">Lihat Jurusan</button>
+      <button onclick="showPage('life')">Kehidupan Kampus</button>
+      <button class="outline" onclick="showPage('contact')">Kontak Bertanya</button>
+      <button onclick="showPage('gallery')">Gallery Unpam</button>
+      <button onclick="showPage('fakultas')">Fakultas & Program Studi</button>
+    </div>
+    <div class="stats">
+      <div><strong>100K+</strong><span>Mahasiswa</span></div>
+      <div><strong>9</strong><span>Fakultas</span></div>
+      <div><strong>30+</strong><span>Prodi</span></div>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+</section>
+
+<section id="about"><main><h3>Tentang UNPAM</h3><div class="grid">
+<div class="card"><img src="unpampusat.webp"><div><h4>Profil</h4><p>Universitas Pamulang berfokus pada penyediaan akses pendidikan tinggi yang terjangkau bagi masyarakat luas, dengan komitmen untuk meningkatkan kualitas sumber daya manusia melalui pendidikan, pengajaran, dan pengembangan ilmu pengetahuan.</p></div></div>
+<div class="card"><img src="mahasiswaunpam.jpg"><div><h4>Mahasiswa</h4><p>Mahasiswa Universitas Pamulang berasal dari beragam latar belakang, aktif dalam kegiatan akademik maupun nonakademik, serta kreatif dalam mengembangkan potensi diri dan berkontribusi di lingkungan kampus.</p></div></div>
+<div class="card"><img src="perpus-unpam.jpg"><div><h4>Fasilitas</h4><p>Universitas Pamulang menyediakan fasilitas belajar yang lengkap dan modern untuk mendukung proses pembelajaran, kenyamanan mahasiswa, serta pengembangan keterampilan akademik dan praktis..</p></div></div>
+</div></main></section>
+
+<section id="jurusan"><main><h3>Jurusan Favorit</h3><div class="grid">
+<div class="card"><img src="sistem informasi.jpeg"><div><h4>Sistem Informasi</h4><p>IT + Bisnis</p></div></div>
+<div class="card"><img src="teknikindustri.jpeg"><div><h4>Teknik Industri</h4><p>Perancangan & Optimasi Sistem Kerja</p></div></div>
+<div class="card"><img src="manajemen.jpeg"><div><h4>Manajemen</h4><p>Bisnis & Leadership</p></div></div>
+<div class="card"><img src="administrasi.jpeg"><div><h4>Administrasi Negara</h4><p>Keuangan & Audit</p></div></div>
+<div class="card"><img src="ilkom.jpeg"><div><h4>Ilmu Komunikasi</h4><p>Media, Public Speaking & Branding</p></div></div>
+<div class="card"><img src="pgsd.jpeg"><div><h4>Pgsd</h4><p>Pendidikan Keguruan</p></div></div>
+</div></main></section>
+
+<section id="life"><main><h3>Kehidupan Kampus</h3><div class="grid">
+<div class="card"><img src="ukm.jpeg"><div><h4>UKM</h4><p>Minat & bakat mahasiswa.</p></div></div>
+<div class="card"><img src="seminar.jpg"><div><h4>Event</h4><p>Seminar & lomba.</p></div></div>
+<div class="card"><img src="relasi.jpeg"><div><h4>Relasi</h4><p>Networking luas.</p></div></div>
+</div>
+</main>
+</section>
+
+<section id="contact">
+  <main>
+    <h3>Kontak & Informasi Pendaftaran</h3>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h4>📍 Alamat Kampus</h4>
+          <p>
+            Universitas Pamulang<br>
+            Jl. Surya Kencana No.1, Pamulang Barat<br>
+            Tangerang Selatan, Banten. <p>
+            Jl. Raya Jakarta Km 5 No. 6, Kalodran, Kec. Walantaka,
+Kota Serang, Banten 42183, Indonesia.
+            </p>
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h4>📞 Kontak Bertanya</h4>
+          <p>
+            WhatsApp: 0831-5290-6487 (Saskia)<br>
+            WhatsApp: 0857-7498-8514 (Melan)<br>
+            WhatsApp: 0857-8154-9388 (indi)<br>
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h4>🎓 Informasi Pendaftaran</h4>
+          <p>
+            PMB UNPAM dibuka setiap tahun dengan biaya terjangkau.<br>
+            Cocok untuk lulusan SMA/SMK sederajat.
+          </p>
+        </div>
+      </div>
+    </div>
+    <br><br>
+
+  </main>
+</section>
+<section id="gallery">
+  <main>
+    <h3>Gallery UNPAM</h3>
+
+
+    <div class="grid">
+      <div class="card">
+        <img src="unpampusat.webp" alt="Gedung UNPAM">
+        <div class="caption"><h4>Unpam Pusat</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="unpamviktor.jpg" alt="Unpam Viktor">
+        <div class="caption"><h4>Unpam Viktor</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="unpamwitana.jpg" alt="Unpam Witana Raharja">
+        <div class="caption"><h4>Unpam Witana Raharja</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="unpamserang.jpg" alt="Unpam Serang">
+        <div class="caption"><h4>Unpam Serang</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="perpus-unpam.jpg" alt="Perpustakaan">
+        <div class="caption"><h4>Perpustakaan</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="minsocc.jpg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Lapangan Mini Soccer</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="saskia.jpeg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Friends</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="voly.jpeg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Voly</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="masjid.jpg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Masjid Unpam</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="kelas.jpg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Kelas</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="auditorium.jpeg" alt="Lapangan Mini Soccer">
+        <div class="caption"><h4>Ruang Auditorium</h4></div>
+      </div>
+
+      <div class="card">
+        <img src="admin.jpeg" alt=" Mini Soccer">
+        <div class="caption"><h4>Atmin</h4></div>
+      </div>
+    </div>
+
+  </main>
+</section>
+<section id="fakultas">
+  <main>
+    <h3>Fakultas & Program Studi UNPAM</h3>
+
+    <div class="grid">
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Teknik</h4>
+          <p>
+            • Teknik Informatika<br>
+            • Teknik Industri<br>
+            • Teknik Elektro<br>
+            • Teknik Mesin<br>
+            • Teknik Kimia
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Ekonomi & Bisnis</h4>
+          <p>
+            • Manajemen<br>
+            • Akuntansi
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Ilmu Komputer</h4>
+          <p>
+            • Sistem Informasi<br>
+            • Sistem Komputer
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Hukum</h4>
+          <p>
+            • Ilmu Hukum
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Sastra</h4>
+          <p>
+            • Sastra Indonesia<br>
+            • Sastra Inggris
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Ilmu Komunikasi</h4>
+          <p>
+            • Ilmu Komunikasi
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Keguruan & Ilmu Pendidikan</h4>
+          <p>
+            • PGSD<br>
+            • Pendidikan Ekonomi
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h4>Fakultas Matematika & IPA</h4>
+          <p>
+            • Matematika
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+  <div>
+    <h4>Fakultas Ilmu Sosial & Ilmu Politik</h4>
+    <p>
+      • Administrasi Negara
+    </p>
+  </div>
+</div>
+
+
+    </div>
+  </main>
+</section>
+
+
+
+<footer><p> 2026 Universitas Pamulang</p><small>Sosialisasi Kampus SMA</small><p>&copy; ZIKRI RAHMAJA</p></footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function updateClock(){
+  document.getElementById('clock').innerHTML =
+    new Date().toLocaleString('id-ID');
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// PRELOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const pre = document.getElementById('preloader');
+    if(pre) pre.style.display='none';
+  },1200);
+});
+
+// TYPING EFFECT (FIX SPASI)
+const title = document.querySelector('.hero-title');
+const text  = title.textContent; // ambil teks asli
+title.innerHTML = '';
+
+let i = 0;
+function type(){
+  if(i < text.length){
+    title.innerHTML += (text[i] === ' ') ? '&nbsp;' : text[i];
+    i++;
+    setTimeout(type,200); // pelan & berwibawa
+  }
+}
+type();
+</script>
+</body>
+</html>
